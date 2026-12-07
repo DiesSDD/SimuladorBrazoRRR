@@ -8,9 +8,6 @@ namespace SimuladorBrazoRRR.Rendering
 {
     public static class RobotViewRenderer
     {
-        /// <summary>
-        /// Dibuja la Vista Superior (Top View, plano XY): rotación de base θ1 y proyección horizontal.
-        /// </summary>
         public static void DrawTopView(
             Graphics g,
             Rectangle bounds,
@@ -29,17 +26,14 @@ namespace SimuladorBrazoRRR.Rendering
 
             DrawGridAndAxes(g, tx, -extent, extent, -extent, extent, "+X", "+Y");
 
-            // Envolventes del espacio de trabajo (Rmax y Rmin)
             DrawCircle(g, tx, 0, 0, config.MaxReach, Color.FromArgb(90, 120, 150), DashStyle.Dash);
             if (config.MinReach > 1e-3)
                 DrawCircle(g, tx, 0, 0, config.MinReach, Color.FromArgb(140, 90, 90), DashStyle.Dot);
 
-            // Proyección del brazo en el plano XY
             PointF pBase = tx.ToScreen(result.Base3D.X, result.Base3D.Y);
             PointF pElbow = tx.ToScreen(result.Elbow3D.X, result.Elbow3D.Y);
             PointF pEnd = tx.ToScreen(result.EndEffector3D.X, result.EndEffector3D.Y);
 
-            // Línea guía del ángulo θ1
             double t1Rad = result.Angles.Theta1Deg * Math.PI / 180.0;
             PointF pGuide = tx.ToScreen(config.MaxReach * Math.Cos(t1Rad), config.MaxReach * Math.Sin(t1Rad));
             using (var penGuide = new Pen(Color.FromArgb(70, 255, 220, 100), 1f) { DashStyle = DashStyle.DashDot })
@@ -47,7 +41,6 @@ namespace SimuladorBrazoRRR.Rendering
                 g.DrawLine(penGuide, pBase, pGuide);
             }
 
-            // Eslabón 1 (Brazo) y Eslabón 2 (Antebrazo)
             using (var penLink1 = new Pen(Color.DeepSkyBlue, 5f) { StartCap = LineCap.Round, EndCap = LineCap.Round })
             using (var penLink2 = new Pen(Color.MediumSpringGreen, 4f) { StartCap = LineCap.Round, EndCap = LineCap.Round })
             {
@@ -65,9 +58,6 @@ namespace SimuladorBrazoRRR.Rendering
             DrawTitle(g, "TOP VIEW — Plano XY (Base θ1)");
         }
 
-        /// <summary>
-        /// Dibuja la Vista Lateral (Side View, plano RZ) encuadrada completa igual que Top View.
-        /// </summary>
         public static void DrawSideView(
             Graphics g,
             Rectangle bounds,
@@ -81,37 +71,30 @@ namespace SimuladorBrazoRRR.Rendering
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.Clear(Color.FromArgb(24, 28, 36));
 
-            // Encuadre simétrico completo alrededor del hombro (0, L0) para que se vea todo el círculo
             double extent = config.MaxReach * 1.15;
             double zMin = Math.Min(-40.0, config.L0 - extent);
             double zMax = config.L0 + extent;
 
             var tx = new ViewportTransform2D(bounds, -extent, extent, zMin, zMax, 36f);
 
-            // 1. Cuadrícula y ejes principales
             DrawGridOnly(g, tx, -extent, extent, zMin, zMax);
 
-            // 2. Línea de suelo (Z = 0) dibujada ANTES de las etiquetas para que nunca tape el "+R"
             using (var penFloor = new Pen(Color.FromArgb(145, 195, 130, 80), 2f))
             {
                 g.DrawLine(penFloor, tx.ToScreen(-extent, 0), tx.ToScreen(extent, 0));
             }
 
-            // 3. Eje vertical +Z y etiquetas limpias con fondo
             DrawAxesAndLabels(g, tx, -extent, extent, zMin, zMax, "+R", "+Z", drawHorizontalAxis: false);
 
-            // 4. Envolventes completas de alcance centradas en el hombro (0, L0)
             DrawCircle(g, tx, 0, config.L0, config.MaxReach, Color.FromArgb(90, 120, 150), DashStyle.Dash);
             if (config.MinReach > 1e-3)
                 DrawCircle(g, tx, 0, config.L0, config.MinReach, Color.FromArgb(140, 90, 90), DashStyle.Dot);
 
-            // 5. Puntos del manipulador en plano RZ
             PointF pBase = tx.ToScreen(result.BaseRZ.R, result.BaseRZ.Z);
             PointF pShoulder = tx.ToScreen(result.ShoulderRZ.R, result.ShoulderRZ.Z);
             PointF pElbow = tx.ToScreen(result.ElbowRZ.R, result.ElbowRZ.Z);
             PointF pEnd = tx.ToScreen(result.EndEffectorRZ.R, result.EndEffectorRZ.Z);
 
-            // Pedestal L0, Brazo L1 y Antebrazo L2
             using (var penBase = new Pen(Color.SlateGray, 7f) { StartCap = LineCap.Square, EndCap = LineCap.Round })
             using (var penLink1 = new Pen(Color.DeepSkyBlue, 5f) { StartCap = LineCap.Round, EndCap = LineCap.Round })
             using (var penLink2 = new Pen(Color.MediumSpringGreen, 4f) { StartCap = LineCap.Round, EndCap = LineCap.Round })
@@ -182,7 +165,6 @@ namespace SimuladorBrazoRRR.Rendering
 
                 g.DrawLine(penAxis, yNeg, yPos);
 
-                // Etiquetas limpias arriba de la línea y con fondo para que ninguna línea las cruce
                 SizeF szX = g.MeasureString(labelX, font);
                 var rectX = new RectangleF(xPos.X - szX.Width - 2, xPos.Y - szX.Height - 4, szX.Width + 2, szX.Height);
                 g.FillRectangle(bgBrush, rectX);

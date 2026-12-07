@@ -24,13 +24,11 @@ namespace SimuladorBrazoRRR.Kinematics
     {
         public JointAngles Angles { get; }
 
-        // Puntos en 3D (X, Y, Z) -> se usan en Top View (XY) y telemetría 3D
         public Vector3D Base3D { get; }
         public Vector3D Shoulder3D { get; }
         public Vector3D Elbow3D { get; }
         public Vector3D EndEffector3D { get; }
 
-        // Puntos en plano radial (R, Z) -> se usan directamente en Side View (RZ)
         public RadialPoint BaseRZ { get; }
         public RadialPoint ShoulderRZ { get; }
         public RadialPoint ElbowRZ { get; }

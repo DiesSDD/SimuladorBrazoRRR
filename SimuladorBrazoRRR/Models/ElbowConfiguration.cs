@@ -6,9 +6,10 @@ using System.Threading.Tasks;
 
 namespace SimuladorBrazoRRR.Models
 {
+    // roshel este enum es el que va con tus radio button de codo arriba y abajo
     public enum ElbowConfiguration
     {
-        ElbowUp,   // codo arriba θ3 < 0°
-        ElbowDown  // codo abajo θ3 > 0°
+        ElbowUp,
+        ElbowDown
     }
 }

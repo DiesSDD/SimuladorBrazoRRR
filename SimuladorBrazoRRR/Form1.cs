@@ -18,7 +18,7 @@ namespace SimuladorBrazoRRR
 {
     public partial class Form1 : Form
     {
-        private const int TrackBarScale = 10; // Permite resolución de 0.1° en TrackBar (enteros)
+        private const int TrackBarScale = 10;
 
         private readonly RrrKinematicsSolver _solver = new RrrKinematicsSolver();
         private ArmConfiguration _config;
@@ -27,30 +27,26 @@ namespace SimuladorBrazoRRR
         private Vector3D? _targetMarker;
         private bool _isUpdatingUi;
 
-        // Controles de Cinemática Directa
         private TrackBar _tbTheta1, _tbTheta2, _tbTheta3;
         private Label _lblT1Val, _lblT2Val, _lblT3Val, _lblTelemetry;
 
-        // Controles de Cinemática Inversa
         private TextBox _txtIkX, _txtIkY, _txtIkZ;
         private RadioButton _rbElbowUp, _rbElbowDown;
 
-        // Controles de Configuración Geométrica y Topes
         private TextBox _txtL0, _txtL1, _txtL2;
         private TextBox _txtT1Min, _txtT1Max, _txtT2Min, _txtT2Max, _txtT3Min, _txtT3Max;
 
-        // Paneles visuales GDI+ y barra de estado/alertas
         private Label _lblAlertBanner;
         private RobotViewportPanel _topViewPanel;
         private RobotViewportPanel _sideViewPanel;
-        protected Panel _rightContainer; // Aquí agregaremos el panel de Waypoints en el Bloque 5
+        protected Panel _rightContainer;
 
         public Form1()
         {
             InitializeComponent();
             BuildUi();
             InitializeWaypointPlanner();
-            // Estado inicial estándar (L0=120, L1=180, L2=150; Home: 0°, +45°, -45°)
+
             _config = ArmConfiguration.CreateDefault();
             _currentAngles = new JointAngles(0.0, 45.0, -45.0);
 
@@ -70,7 +66,6 @@ namespace SimuladorBrazoRRR
             ForeColor = Color.WhiteSmoke;
             Font = new Font("Segoe UI", 9f);
 
-            // Panel izquierdo con scroll y ancho holgado para que nada se corte
             var leftPanel = new Panel
             {
                 Dock = DockStyle.Left,
@@ -80,7 +75,7 @@ namespace SimuladorBrazoRRR
                 BackColor = Color.FromArgb(36, 41, 51)
             };
 
-            // 1. Grupo Cinemática Directa (TrackBars)
+            // roshel aqui los sliders mandan llamar al OnSliderChanged del diego
             var grpFk = CreateGroupBox("1. Cinemática Directa (Sliders)", 318);
             _tbTheta1 = CreateJointSlider(grpFk, "Base θ1:", 24, out _lblT1Val);
             _tbTheta2 = CreateJointSlider(grpFk, "Hombro θ2:", 86, out _lblT2Val);
@@ -105,7 +100,7 @@ namespace SimuladorBrazoRRR
             };
             grpFk.Controls.Add(btnHome);
 
-            // 2. Grupo Cinemática Inversa (IK)
+            // roshel estas cajas de X Y Z y los radio button van con el SolveInverseFromUi del diego
             var grpIk = CreateGroupBox("2. Cinemática Inversa (Objetivo XYZ)", 152);
             _txtIkX = CreateLabeledBox(grpIk, "X (mm):", 12, 26, 108);
             _txtIkY = CreateLabeledBox(grpIk, "Y (mm):", 131, 26, 108);
@@ -121,7 +116,7 @@ namespace SimuladorBrazoRRR
             btnSolveIk.Click += (s, e) => SolveInverseFromUi();
             grpIk.Controls.Add(btnSolveIk);
 
-            // 3. Grupo Configuración Geométrica y Topes
+            // roshel estas cajas sacan y cambian las medidas del ArmConfiguration del eduardo
             var grpCfg = CreateGroupBox("3. Dimensiones (mm) y Topes (°)", 232);
             _txtL0 = CreateLabeledBox(grpCfg, "L0 (Base):", 12, 24, 108);
             _txtL1 = CreateLabeledBox(grpCfg, "L1 (Brazo):", 131, 24, 108);
@@ -138,7 +133,7 @@ namespace SimuladorBrazoRRR
             var btnApplyCfg = CreateButton("Aplicar Parámetros y Topes", new Point(12, 184), new Size(346, 30));
             btnApplyCfg.Click += (s, e) => ApplyConfigurationFromUi();
             grpCfg.Controls.Add(btnApplyCfg);
-            // Apilar los 3 grupos de arriba hacia abajo en el panel izquierdo
+
             grpCfg.Dock = DockStyle.Top;
             grpIk.Dock = DockStyle.Top;
             grpFk.Dock = DockStyle.Top;
@@ -146,7 +141,6 @@ namespace SimuladorBrazoRRR
             leftPanel.Controls.Add(grpIk);
             leftPanel.Controls.Add(grpFk);
 
-            // Panel derecho: barra de alertas arriba + 2 vistas GDI+ sincronizadas
             _rightContainer = new Panel { Dock = DockStyle.Fill, Padding = new Padding(8) };
 
             _lblAlertBanner = new Label
@@ -252,7 +246,6 @@ namespace SimuladorBrazoRRR
             }
             catch (KinematicsException ex)
             {
-                // Aquí caen TargetOutOfReachException, MechanicalSingularityException y JointLimitExceededException
                 ShowBanner("ERROR IK: " + ex.Message, isError: true, isWarning: false);
             }
         }
@@ -284,7 +277,6 @@ namespace SimuladorBrazoRRR
                 _config = newConfig;
                 SyncTrackBarRanges();
 
-                // Asegura que los ángulos actuales entren en los nuevos topes
                 JointAngles safeAngles = ClampAnglesToConfig(_currentAngles);
                 ApplyForwardKinematics(safeAngles, clearTargetMarker: true);
                 ShowBanner("Parámetros geométricos y topes actualizados correctamente.", isError: false, isWarning: false);
@@ -360,7 +352,6 @@ namespace SimuladorBrazoRRR
                     $"R={_currentResult.EndEffectorRZ.R,7:F2} mm | Alcance: [{_config.MinReach:F0}, {_config.MaxReach:F0}] mm";
             }
 
-            // Redibujar ambas vistas GDI+ al mismo tiempo
             _topViewPanel.Invalidate();
             _sideViewPanel.Invalidate();
         }
@@ -415,7 +406,6 @@ namespace SimuladorBrazoRRR
                 && !double.IsNaN(value) && !double.IsInfinity(value);
         }
 
-        // Helpers visuales para mantener BuildUi() limpio
         private static GroupBox CreateGroupBox(string title, int height)
         {
             return new GroupBox
@@ -450,7 +440,7 @@ namespace SimuladorBrazoRRR
 
             var tb = new TrackBar
             {
-                AutoSize = false, // Evita que WinForms lo haga de 45px y tape el texto de abajo
+                AutoSize = false,
                 Location = new Point(10, top + 22),
                 Size = new Size(348, 28),
                 TickStyle = TickStyle.None

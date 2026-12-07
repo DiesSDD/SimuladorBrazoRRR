@@ -24,9 +24,6 @@ namespace SimuladorBrazoRRR.Planning
 
     public static class TrajectoryInterpolator
     {
-        /// <summary>
-        /// Genera pasos intermedios suaves entre cada par de waypoints consecutivos.
-        /// </summary>
         public static List<PlaybackFrame> BuildFrames(IList<Waypoint> waypoints, int stepsPerSegment = 20)
         {
             var frames = new List<PlaybackFrame>();
@@ -35,10 +32,8 @@ namespace SimuladorBrazoRRR.Planning
 
             int steps = Math.Max(1, stepsPerSegment);
 
-            // Primer punto inicial
             frames.Add(new PlaybackFrame(waypoints[0].ToJointAngles(), 0, waypoints[0].DwellMs));
 
-            // Interpolación lineal en espacio articular entre el waypoint i y el i+1
             for (int i = 0; i < waypoints.Count - 1; i++)
             {
                 JointAngles start = waypoints[i].ToJointAngles();

@@ -9,14 +9,13 @@ using System.Windows.Forms;
 
 namespace SimuladorBrazoRRR.Rendering
 {
+    // roshel mete este panel en el top view y side view, ya no parpadea
     public class RobotViewportPanel : Panel
     {
-        // Delegado que define QUÉ se dibuja dentro de este panel (Top View o Side View)
         public Action<Graphics, Rectangle> DrawCallback { get; set; }
 
         public RobotViewportPanel()
         {
-            // Doble búfer para eliminar parpadeo al mover los TrackBar en tiempo real
             DoubleBuffered = true;
             ResizeRedraw = true;
             BackColor = Color.FromArgb(24, 28, 36);

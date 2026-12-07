@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace SimuladorBrazoRRR.Models
 {
+    // diego usa este para las coordenadas X Y Z en el solver
     public readonly struct Vector3D
     {
         public double X { get; }

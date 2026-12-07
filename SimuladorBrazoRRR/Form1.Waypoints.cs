@@ -37,7 +37,6 @@ namespace SimuladorBrazoRRR
                 Padding = new Padding(8)
             };
 
-            // Barra de botones superior
             var toolbar = new FlowLayoutPanel
             {
                 Dock = DockStyle.Top,
@@ -73,12 +72,12 @@ namespace SimuladorBrazoRRR
             var btnLoadXml = CreateToolButton("Cargar XML", Color.FromArgb(65, 85, 115));
             btnLoadXml.Click += (s, e) => LoadRoutineFromXml();
 
+            // roshel tus botones de aqui arriba ya quedaron conectados con lo del diego
             toolbar.Controls.AddRange(new Control[]
             {
                 btnAdd, btnUp, btnDown, btnDel, btnClear, btnPlay, btnStop, btnSaveXml, btnLoadXml
             });
 
-            // Tabla DataGridView de Waypoints
             _dgvWaypoints = new DataGridView
             {
                 Dock = DockStyle.Fill,
@@ -127,8 +126,6 @@ namespace SimuladorBrazoRRR
             wpGroup.Controls.Add(_dgvWaypoints);
             wpGroup.Controls.Add(toolbar);
 
-            // Al agregarlo con Dock.Bottom a _rightContainer, WinForms acomoda arriba alertas,
-            // abajo waypoints y al centro las dos vistas GDI+ sin encimarse
             _rightContainer.Controls.Add(wpGroup);
         }
 
@@ -195,7 +192,6 @@ namespace SimuladorBrazoRRR
 
             try
             {
-                // Validar que todos los puntos respeten los topes actuales antes de mover el brazo
                 foreach (Waypoint wp in _waypoints)
                 {
                     _solver.ValidateJointLimits(_config, wp.ToJointAngles());
@@ -290,7 +286,6 @@ namespace SimuladorBrazoRRR
                     WaypointRoutine routine = XmlRoutineSerializer.Load(dlg.FileName);
                     ArmConfiguration loadedConfig = routine.ToArmConfiguration();
 
-                    // Validar que todos los waypoints del XML sean seguros con la geometría cargada
                     foreach (Waypoint wp in routine.Waypoints)
                     {
                         _solver.ValidateJointLimits(loadedConfig, wp.ToJointAngles());

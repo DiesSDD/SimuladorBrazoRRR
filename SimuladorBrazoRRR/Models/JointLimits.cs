@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace SimuladorBrazoRRR.Models
 {
+    // diego aqui esta IsWithinLimits para que cheques los topes en tu solver
     public class JointLimits
     {
         public string JointName { get; }

@@ -6,11 +6,12 @@ using System.Threading.Tasks;
 
 namespace SimuladorBrazoRRR.Models
 {
+    // diego y roshel aqui deje las medidas por defecto y los topes del brazo
     public class ArmConfiguration
     {
-        public double L0 { get; } // Altura de base (mm)
-        public double L1 { get; } // Longitud de brazo (mm)
-        public double L2 { get; } // Longitud de antebrazo (mm)
+        public double L0 { get; }
+        public double L1 { get; }
+        public double L2 { get; }
 
         public JointLimits Theta1Limits { get; }
         public JointLimits Theta2Limits { get; }

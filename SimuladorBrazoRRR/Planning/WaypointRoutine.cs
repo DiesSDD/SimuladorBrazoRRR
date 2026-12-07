@@ -14,7 +14,7 @@ namespace SimuladorBrazoRRR.Planning
     {
         public string RoutineName { get; set; }
 
-        // Parámetros del manipulador guardados junto con la rutina
+        // eduardo aqui es el mapeo de datos del xml para meterlos a tu ArmConfiguration
         public double L0 { get; set; }
         public double L1 { get; set; }
         public double L2 { get; set; }
@@ -29,7 +29,6 @@ namespace SimuladorBrazoRRR.Planning
         [XmlArrayItem("Waypoint")]
         public List<Waypoint> Waypoints { get; set; }
 
-        // Constructor vacío obligatorio para XmlSerializer
         public WaypointRoutine()
         {
             RoutineName = "Rutina Pick-and-Place";

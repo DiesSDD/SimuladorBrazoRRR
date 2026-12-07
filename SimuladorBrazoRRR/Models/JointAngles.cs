@@ -8,9 +8,9 @@ namespace SimuladorBrazoRRR.Models
 {
     public readonly struct JointAngles
     {
-        public double Theta1Deg { get; } // Base (giro sobre Z)
-        public double Theta2Deg { get; } // Hombro (elevación en RZ)
-        public double Theta3Deg { get; } // Codo (flexión relativa en RZ)
+        public double Theta1Deg { get; }
+        public double Theta2Deg { get; }
+        public double Theta3Deg { get; }
 
         public JointAngles(double theta1Deg, double theta2Deg, double theta3Deg)
         {

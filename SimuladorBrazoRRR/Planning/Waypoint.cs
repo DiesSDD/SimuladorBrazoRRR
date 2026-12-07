@@ -18,9 +18,8 @@ namespace SimuladorBrazoRRR.Planning
         public double Y { get; set; }
         public double Z { get; set; }
         public ElbowConfiguration ElbowMode { get; set; }
-        public int DwellMs { get; set; } // Pausa en milisegundos al llegar al punto
+        public int DwellMs { get; set; }
 
-        // Constructor vacío obligatorio para XmlSerializer
         public Waypoint()
         {
             Name = "Punto";
